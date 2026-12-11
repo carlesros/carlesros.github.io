@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carles Ros Martínez</title>
+  <meta name="description" content="Personal website of Carles Ros Martínez, AI game developer and researcher.">
+  <meta name="author" content="Carles Ros Martínez">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&family=Roboto:wght@700&display=swap">
+
+  <style>
+    :root {
+      --color-ink: #395181;
+      --color-ink-muted: #4b618d;
+      --color-link: #244482;
+      --color-bg-header: #ffffff;
+      --color-bg-page: #ececec;
+      --color-bg-band: #dedede;
+      --color-card-bg: rgb(255 255 255 / 0.72);
+      --color-card-border: rgb(57 81 129 / 0.14);
+      --color-chip-bg: rgb(57 81 129 / 0.08);
+      --color-chip-hover: rgb(57 81 129 / 0.16);
+      --shadow-header: 0 4px 12px rgb(0 0 0 / 0.14);
+      --container-max: 70rem;
+      --header-scroll-pad: 9.5rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 1rem;
+    }
+
+    body {
+      margin: 0;
+      font-family: Raleway, Verdana, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-ink);
+      background-color: var(--color-bg-page);
+      text-align: start;
+      overflow-wrap: break-word;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: var(--color-link);
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-bg-header);
+      box-shadow: var(--shadow-header);
+      padding-block: 1.5rem 1.125rem;
+      padding-inline: 1rem;
+      text-align: center;
+    }
+
+    .site-header h1 {
+      font-family: Raleway, Verdana, sans-serif;
+      font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .site-role {
+      margin-block-start: 0.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      margin-block-start: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .header-link,
+    .email-reveal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 1.75rem;
+      padding: 0.125rem 0.5rem;
+      font: inherit;
+      color: var(--color-link);
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+
+    .header-link:hover,
+    .email-reveal-btn:hover {
+      background-color: var(--color-chip-bg);
+    }
+
+    .noscript-note {
+      font-size: 0.875rem;
+      color: var(--color-ink-muted);
+    }
+
+    /* Introduction */
+    .intro-band {
+      background-color: var(--color-bg-page);
+      padding-block: clamp(1.75rem, 3vw, 2.75rem);
+    }
+
+    .intro-text {
+      max-inline-size: 68ch;
+      margin-inline: auto;
+      font-size: 1.03125rem;
+    }
+
+    /* Content sections */
+    .content-band {
+      background-color: var(--color-bg-band);
+    }
+
+    .sections-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .content-section {
+      min-inline-size: 0;
+      padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    /* Subtle band alternation when sections are stacked sequentially */
+    .content-section--publications {
+      background-color: var(--color-bg-page);
+    }
+
+    .section-title {
+      font-family: Roboto, Tahoma, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      margin-block-end: 1.25rem;
+    }
+
+    .entry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.875rem;
+      padding: 1rem;
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: 8px;
+    }
+
+    .entry-thumb {
+      display: block;
+      inline-size: 112px;
+      max-inline-size: 100%;
+      block-size: auto;
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+    }
+
+    .entry-body {
+      min-inline-size: 0;
+      inline-size: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .entry-title {
+      font-family: Roboto, Tahoma, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .entry-meta {
+      font-size: 0.9375rem;
+      color: var(--color-ink-muted);
+    }
+
+    .entry-brief {
+      font-size: 0.9375rem;
+      color: var(--color-ink);
+      margin-block-start: 0.125rem;
+    }
+
+    .entry-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-block-start: 0.375rem;
+    }
+
+    .entry-links-note {
+      font-size: 0.875rem;
+      color: var(--color-ink-muted);
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-block-size: 1.875rem;
+      min-inline-size: 1.875rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      background-color: var(--color-chip-bg);
+      color: var(--color-ink);
+      text-decoration: none;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 150ms ease;
+    }
+
+    .resource-link:hover {
+      background-color: var(--color-chip-hover);
+    }
+
+    .resource-icon {
+      display: block;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      flex: none;
+    }
+
+    .resource-tag {
+      letter-spacing: 0.02em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .resource-link {
+        transition: none;
+      }
+    }
+
+    /* Medium screens: sticky header + sequential sections + image left of text */
+    @media (min-width: 640px) {
+      html {
+        scroll-padding-top: var(--header-scroll-pad);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .container {
+        inline-size: min(100% - 3rem, var(--container-max));
+      }
+
+      .section-title {
+        text-align: start;
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        align-items: start;
+        gap: 1.125rem;
+      }
+
+      .entry-thumb {
+        inline-size: 96px;
+      }
+    }
+
+    /* Wide screens: two side-by-side columns + friendly outer margins */
+    @media (min-width: 1024px) {
+      .container {
+        inline-size: min(100% - 4rem, var(--container-max));
+      }
+
+      .content-band {
+        padding-block: 2.5rem 3rem;
+      }
+
+      .sections-layout {
+        inline-size: min(100% - 4rem, var(--container-max));
+        margin-inline: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .content-section {
+        padding-block: 0;
+      }
+
+      .content-section > .container {
+        inline-size: 100%;
+        margin-inline: 0;
+      }
+
+      .content-section--publications {
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Inline SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; inline-size: 0; block-size: 0; overflow: hidden;" aria-hidden="true">
+    <symbol id="icon-pdf" viewBox="0 0 24 24">
+      <path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M14 2.5V8h5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <rect x="6" y="12" width="12" height="6.5" rx="1.2" fill="currentColor" />
+      <text x="12" y="16.8" text-anchor="middle" font-family="Roboto, sans-serif" font-size="4.9" font-weight="700" fill="#ffffff">PDF</text>
+    </symbol>
+
+    <symbol id="icon-ppt" viewBox="0 0 24 24">
+      <path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M14 2.5V8h5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <rect x="6" y="12" width="12" height="6.5" rx="1.2" fill="currentColor" />
+      <text x="12" y="16.8" text-anchor="middle" font-family="Roboto, sans-serif" font-size="4.9" font-weight="700" fill="#ffffff">PPT</text>
+    </symbol>
+
+    <symbol id="icon-zip" viewBox="0 0 24 24">
+      <path d="M6 2.5h8.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M14 2.5V8h5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <rect x="6" y="12" width="12" height="6.5" rx="1.2" fill="currentColor" />
+      <text x="12" y="16.8" text-anchor="middle" font-family="Roboto, sans-serif" font-size="4.9" font-weight="700" fill="#ffffff">ZIP</text>
+    </symbol>
+
+    <symbol id="icon-web" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+      <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M3.5 9h17M3.5 15h17" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+
+    <symbol id="icon-mirror" viewBox="0 0 24 24">
+      <rect x="3.5" y="4" width="17" height="5.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="6.8" cy="6.75" r="0.9" fill="currentColor" />
+      <path d="M12 12v7.5m0 0-3.2-3.2M12 19.5l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <h1>Carles Ros Martínez</h1>
+    <p class="site-role">AI Game Developer</p>
+    <div class="header-actions">
+      <a class="header-link" href="cv.html">Curriculum Vitae</a>
+      <button type="button" id="reveal-email" class="email-reveal-btn">Show email address</button>
+      <noscript>
+        <p class="noscript-note">Enable JavaScript to reveal email address.</p>
+      </noscript>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-band">
+      <div class="container">
+        <p class="intro-text">I'm an AI game developer and researcher. I graduated at the Ramon Llull University with a higher (master) degree in computer engineering. At the university I was part of a team at CITeM focused on game development and research. After graduating I began to work in the game industry as an AI engineer, first at Tragnarion Studios, then at Codemasters, and later at Guerrilla Games, where I've spent most of my career.</p>
+      </div>
+    </section>
+
+    <div class="content-band">
+      <div class="sections-layout">
+        <section class="content-section content-section--credits">
+          <div class="container">
+            <h2 class="section-title">Game credits</h2>
+            <ul class="entry-list" role="list">
+              <li class="entry">
+                <img class="entry-thumb" src="images/horizon-forbidden-west.jpg" alt="" width="273" height="365" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Horizon Forbidden West</h3>
+                  <p class="entry-meta">Guerrilla Games</p>
+                  <p class="entry-meta">PS4, PS5 (2022)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/horizon-zero-dawn.jpg" alt="" width="273" height="365" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Horizon Zero Dawn</h3>
+                  <p class="entry-meta">Guerrilla Games</p>
+                  <p class="entry-meta">PS4 (2017)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/killzone-shadow-fall.jpg" alt="" width="301" height="332" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Killzone Shadow Fall</h3>
+                  <p class="entry-meta">Guerrilla Games</p>
+                  <p class="entry-meta">PS4 (2013)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/bodycount.png" alt="" width="250" height="312" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Bodycount</h3>
+                  <p class="entry-meta">Codemasters</p>
+                  <p class="entry-meta">PS3, Xbox 360 (2011)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/operation-flashpoint-red-river.jpg" alt="" width="250" height="315" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Operation Flashpoint: Red River</h3>
+                  <p class="entry-meta">Codemasters</p>
+                  <p class="entry-meta">PS3, Xbox 360, Windows (2011)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/operation-flashpoint-dragon-rising.jpg" alt="" width="256" height="320" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Operation Flashpoint: Dragon Rising</h3>
+                  <p class="entry-meta">Codemasters</p>
+                  <p class="entry-meta">PS3, Xbox 360, Windows (2009)</p>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/the-scourge-project.jpg" alt="" width="528" height="704" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">The Scourge Project</h3>
+                  <p class="entry-meta">Tragnarion Studios</p>
+                  <p class="entry-meta">Windows (2010)</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="content-section content-section--publications">
+          <div class="container">
+            <h2 class="section-title">Publications</h2>
+            <ul class="entry-list" role="list">
+              <li class="entry">
+                <img class="entry-thumb" src="images/doa-horizon.png" alt="" width="353" height="323" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Obstacle avoidance for robots of multiple sizes and forms in Horizon Zero Dawn</h3>
+                  <p class="entry-meta">Game AI Pro 4 (written 2018, published 2021)</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="https://www.gameaipro.com/GameAIProOnlineEdition2021/GameAIProOnlineEdition2021_Chapter09_Obstacle_avoidance_for_robots_of_multiple_sizes_and_forms_in_Horizon_Zero_Dawn.pdf" title="Official PDF on gameaipro.com" aria-label="Official PDF on gameaipro.com: Obstacle avoidance for robots of multiple sizes and forms in Horizon Zero Dawn">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                    </a>
+                    <a class="resource-link" href="files/obstacle-avoidance-for-robots-of-multiple-sizes-and-forms-in-horizon-zero-dawn.pdf" title="Local PDF mirror" aria-label="Local PDF mirror: Obstacle avoidance for robots of multiple sizes and forms in Horizon Zero Dawn">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-mirror" /></svg>
+                      <span class="resource-tag">Mirror</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/montsoriu.jpg" alt="" width="320" height="320" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">The Story of Montsoriu</h3>
+                  <p class="entry-brief">Upon the mountain's skirt of the castle Montsoriu, an abandoned kitten changed my life. Read her story at montsoriu.com</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="https://montsoriu.com" title="Website: montsoriu.com" aria-label="Website: The Story of Montsoriu at montsoriu.com">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-web" /></svg>
+                    </a>
+                    <span class="entry-meta">(2018)</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/carlesros04_pfc.jpg" alt="" width="975" height="698" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Emotional and trainable virtual creatures for a MMOG</h3>
+                  <p class="entry-brief">Higher (master) degree graduation project</p>
+                  <p class="entry-meta">Ramon Llull University (2004)</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="files/carlesros04_pfc.pdf" title="PDF (Catalan)" aria-label="PDF in Catalan: Emotional and trainable virtual creatures for a MMOG">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                    <a class="resource-link" href="files/carlesros04_pfc.ppt" title="PowerPoint presentation (Catalan)" aria-label="PowerPoint presentation in Catalan: Emotional and trainable virtual creatures for a MMOG">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-ppt" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                    <a class="resource-link" href="files/carlesros04_pfc.zip" title="Executable (Win32, ZIP)" aria-label="Win32 executable ZIP: Emotional and trainable virtual creatures for a MMOG">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-zip" /></svg>
+                      <span class="resource-tag">Win32</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/carlesros02_tfc.jpg" alt="" width="1280" height="968" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">OpenDoorIA: A library for the creation of intelligent agents in real-time applications</h3>
+                  <p class="entry-brief">Technical (bachelor) degree graduation project</p>
+                  <p class="entry-meta">Ramon Llull University (2002)</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="files/carlesros02_tfc.pdf" title="PDF (Catalan)" aria-label="PDF in Catalan: OpenDoorIA">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                    <a class="resource-link" href="files/carlesros02_tfc.ppt" title="PowerPoint presentation (Catalan)" aria-label="PowerPoint presentation in Catalan: OpenDoorIA">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-ppt" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                    <a class="resource-link" href="files/carlesros02_tfc.zip" title="Executable (Win32, ZIP)" aria-label="Win32 executable ZIP: OpenDoorIA">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-zip" /></svg>
+                      <span class="resource-tag">Win32</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/carlesros02_gameai.png" alt="" width="428" height="408" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Intel·ligència artificial per jocs</h3>
+                  <p class="entry-brief">CITeM seminar</p>
+                  <p class="entry-meta">Ramon Llull University (2002)</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="files/carlesros02_gameai.ppt" title="PowerPoint presentation (Catalan)" aria-label="PowerPoint presentation in Catalan: Intel·ligència artificial per jocs">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-ppt" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="entry">
+                <img class="entry-thumb" src="images/carlesros01_cols.png" alt="" width="360" height="377" loading="lazy">
+                <div class="entry-body">
+                  <h3 class="entry-title">Tractament de col·lisions en temps real</h3>
+                  <p class="entry-brief">CITeM research and seminar</p>
+                  <p class="entry-meta">Ramon Llull University (2001)</p>
+                  <div class="entry-links">
+                    <a class="resource-link" href="files/carlesros01_cols.pdf" title="PDF (Catalan)" aria-label="PDF in Catalan: Tractament de col·lisions en temps real">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-pdf" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                    <a class="resource-link" href="files/carlesros01_cols.ppt" title="PowerPoint presentation (Catalan)" aria-label="PowerPoint presentation in Catalan: Tractament de col·lisions en temps real">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-ppt" /></svg>
+                      <span class="resource-tag">CAT</span>
+                    </a>
+                  </div>
+                  <div class="entry-links">
+                    <span class="entry-links-note">Macedonia Magazine revision:</span>
+                    <a class="resource-link" href="files/carlesros01_cols_html.zip" title="Revision for digital magazine Macedonia Magazine (Spanish, HTML-ZIP)" aria-label="HTML ZIP revision in Spanish for Macedonia Magazine: Tractament de col·lisions en temps real">
+                      <svg class="resource-icon" aria-hidden="true"><use href="#icon-zip" /></svg>
+                      <span class="resource-tag">HTML · ES</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('reveal-email');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const user = ['e', 't', 'c', 'a', 't', 'n', 'o', 'c'].reverse().join('');
+        const host = ['m', 'o', 'c', '.', 's', 'o', 'r', 's', 'e', 'l', 'r', 'a', 'c'].reverse().join('');
+        const address = `${user}@${host}`;
+
+        const link = document.createElement('a');
+        link.className = 'header-link';
+        link.href = `mailto:${address}`;
+        link.textContent = address;
+
+        btn.replaceWith(link);
+        link.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</body>
+
+</html>
